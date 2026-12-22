@@ -10,7 +10,8 @@ from khung import *
 from danh_sach import NV
 import ban_tay
 GOC = Path(__file__).resolve().parent.parent
-CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
+MAC = sys.platform == 'darwin'
+CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' if MAC else r'C:\Program Files\Google\Chrome\Application\chrome.exe'
 BC = ['bt', 'vui', 'buon', 'gian', 'ngac-nhien', 'so', 'khoc']
 TEN_BC = dict(zip(BC+['gian-xao', 'bong'], ['bình thường', 'vui', 'buồn', 'giận', 'ngạc nhiên', 'sợ hãi', 'khóc', 'gian xảo', 'bóng đen']))
 
@@ -29,7 +30,9 @@ def chup(ds, w, h):
         im = Image.open(q).convert('RGBA'); assert im.size == (W, Hh+200), im.size
         return [im.crop((i%4*w, i//4*h, i%4*w+w, i//4*h+h)) for i in range(len(ds))]
 
-def phong(c, dam=False): return ImageFont.truetype('C:/Windows/Fonts/'+('segoeuib.ttf' if dam else 'segoeui.ttf'), c)
+def phong(c, dam=False):
+    if MAC: return ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial'+(' Bold' if dam else '')+'.ttf', c)
+    return ImageFont.truetype('C:/Windows/Fonts/'+('segoeuib.ttf' if dam else 'segoeui.ttf'), c)
 def bang(o, cot, w, h, tieu_de, ra):
     """o: [(ảnh, nhãn)]"""
     hang = (len(o)+cot-1)//cot

@@ -2,7 +2,20 @@
 
 `/` ngắt nhẹ, trong file tạo giọng là dấu phẩy. `//` ngắt lâu hơn, trong file là dấu "…". Hết dòng 6 chữ nghỉ nhẹ, hết dòng 8 chữ nghỉ hẳn.
 
-Trước mỗi đoạn thơ có chỉ dẫn `[slowly, softly reciting a poem]`, đoạn kể ngay sau có `[natural, warm storytelling voice]` để trở lại giọng kể. Chỉ dùng với Eleven v4 hoặc v3; model khác có thể đọc thành tiếng.
+## Chỉ dẫn giọng cho Eleven v4
+
+| Chỉ dẫn | Dùng ở đâu |
+|---|---|
+| `[natural, warm storytelling voice]` | đầu mỗi file, và đoạn kể ngay sau thơ hoặc sau một đoạn đổi giọng |
+| `[soft, slow voice, reciting poetry, measured pace]` | trước mỗi đoạn thơ |
+| `[light, playful voice]` | hai chỗ pha trò (hồi 1, hồi 6) |
+| `[quiet, sorrowful voice]` | Kiều ngất đi (hồi 3), Từ Hải đổ xuống và Kiều gieo mình (hồi 7) |
+| `[quiet, slow voice]` | câu cuối hồi 2 |
+| `[pause]` | trước 5 câu đảo chiều (hồi 2, 6, 7, 9, 10) |
+
+Eleven v4 không nhận thẻ `<break>` và không có thanh chỉnh tốc độ, nên nhịp đọc đi theo dấu câu, xuống đoạn và các chỉ dẫn trên. Mỗi file tạo thành một lần riêng. Các điểm lặng 10–15 giây không nằm trong giọng đọc: chèn lúc dựng, ở cuối file. Hồi 9 tách thành 11a và 11b vì điểm lặng nằm giữa hồi.
+
+Nghe `00_thu-nhip-tho.txt` trước: bản một không chỉ dẫn, bản hai chỉ dẫn cũ, bản ba chỉ dẫn đang dùng, bản bốn thử các giọng khác và `[pause]`.
 
 Dấu ngắt chỉ có trong `loi-doc-tach/`. Chữ hiện trên hình vẫn lấy theo `kich-ban-loi-doc.md`.
 
@@ -120,7 +133,7 @@ Làm cho trông thấy nhãn tiền,
 Cho người thăm ván bán thuyền / biết tay.  
 
 Sinh đà phách lạc / hồn xiêu,  
-Thương ôi! / Chẳng phải nàng Kiều / ở đây?  
+Thương ôi! / Chẳng phải nàng Kiều ở đây?  
 
 Bề ngoài / thơn thớt nói cười,  
 Mà trong nham hiểm / giết người không dao.  
@@ -183,7 +196,7 @@ Bán mình / đã động hiếu tâm đến trời.
 
 Đoạn trường / sổ rút tên ra.  
 
-## 11_hoi-9_nguoi-tro-ve
+## 11a_hoi-9_vuon-cu
 
 Đầy vườn / cỏ mọc lau thưa,  
 Song trăng quạnh quẽ / vách mưa rã rời.  

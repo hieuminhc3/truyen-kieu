@@ -6,6 +6,7 @@ Xem nhanh: [_bang-tong-hop.png](_bang-tong-hop.png) (tất cả), `<mã>/_<mã>_
 - File: `<mã>/<mã>_<biểu cảm>.png` (1260×1560, nền trong suốt) và `.svg` (phóng to không vỡ).
 - Mọi ảnh chung một khung: H = 600 px, chân đứng ở y = 1482, tâm thân ở x = 630. Đổi biểu cảm hoặc đổi người không bị lệch.
 - Đặt vào khung 1080p: toàn cảnh nhóm thu còn 32,5 %, trung cảnh 39 %.
+- Ảnh vẽ mặt hướng phải. Cảnh cần hướng trái thì lật ngang; chọn hướng theo quy tắc A.
 - PNG có sẵn bóng dưới chân. Cần bỏ bóng (ngồi, cưỡi ngựa) thì xoá phần tử `id="bong"` trong SVG.
 
 Tóc, mũ và trang phục theo đời Minh (quy tắc D), không theo mẫu của video tham khảo. Riêng Nguyễn Du mặc đồ Việt.

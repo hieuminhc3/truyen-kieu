@@ -65,5 +65,21 @@ Vẽ thêm ngoài danh sách: `nghien-muc` (nghiên mực, thỏi mực).
 
 ## Vẽ lại
 
-`python cong-cu/ve.py <mã…>` vẽ vài món, `python cong-cu/ve.py bang` ghép lại bảng tổng, không tham số thì vẽ hết (cả con vật).
-Hình đồ vật ở `cong-cu/do_vat.py`, con vật ở `cong-cu/con_vat.py`. Chữ trên SVG dùng font MingLiU và Palatino Linotype; máy không có hai font này thì dùng PNG.
+Bộ hiện tại do Codex (`gpt-6.3-astra`) vẽ lại ngày 22/12/2026 cho khớp với bối cảnh mới: bóng hai tông cạnh cứng, màu trầm, cấu tạo vật thật, đồ đời Minh. Mã, biến thể, khung hình và hệ số cỡ giữ nguyên như bản trước. Bản trước nằm ở [_ban-claude/](_ban-claude/), chỉ để tra lại.
+
+`python cong-cu/ve.py <mã…>` vẽ vài món, `python cong-cu/ve.py bang` ghép lại bảng tổng, không tham số thì vẽ hết (cả con vật). Cần Google Chrome và Pillow.
+
+| File trong `cong-cu/` | Nội dung |
+|---|---|
+| `chat_lieu.py` | Bảng màu và cách vẽ dùng chung: gỗ, đồng, sứ, sơn son, lụa, giấy, dây thừng, tua, hoa văn, lửa, khói |
+| `dv_mau.py` | Đèn dầu, ấm trà, đàn của Kiều, sách Kim Vân Kiều truyện, trống: năm món làm chuẩn cho cả bộ |
+| `dv_giay_sach.py` | Bút, nghiên, giấy, thư, sách, kinh |
+| `dv_tra_ruou_lua.py` | Bình, chén, nến, đuốc, hương |
+| `dv_ky_vat.py` | Thoa, khăn, quạt, dao, món tóc, đàn cầm sắt, bàn cờ |
+| `dv_tien_le_vat.py` | Bạc, tiền, ấn, gấm vóc, lễ vật, đồ thờ, cân |
+| `dv_nha_thuyen.py` | Dây trói, gối, rèm, chậu hoa, bài vị, mõ, lưới, thuyền, kiệu |
+| `dv_tran_mac.py` | Mũi tên, binh khí, giáp, chiêng, bản đồ, tượng gỗ |
+| `do_vat.py` | Gom các file trên và xếp thứ tự |
+| `con_vat.py` | Con vật |
+
+Chữ trên SVG dùng font Songti TC (chữ Hán) và Times New Roman (chữ Việt); máy không có hai font này thì dùng PNG.

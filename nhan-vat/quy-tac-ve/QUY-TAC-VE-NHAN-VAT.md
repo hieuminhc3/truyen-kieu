@@ -10,7 +10,7 @@ Toàn bộ số liệu được đo trực tiếp trên khung gốc 1920×1080 c
 | [02_dang-than.png](02_dang-than.png) | 5 kiểu dáng thân |
 | [03_bieu-cam.png](03_bieu-cam.png) | 8 biểu cảm mẫu |
 | [04_bang-mau.png](04_bang-mau.png) | Bảng màu kèm mã hex |
-| [05_goc-3-4-va-ban-tay.png](05_goc-3-4-va-ban-tay.png) | Góc 3/4 hướng phải và bàn tay lơ lửng |
+| [05_goc-3-4-va-ban-tay.png](05_goc-3-4-va-ban-tay.png) | Góc 3/4 (bản vẽ hướng phải) và bàn tay lơ lửng |
 | [06_7-bieu-cam.png](06_7-bieu-cam.png) | 7 biểu cảm bắt buộc |
 | [spec.json](spec.json) | Cùng các số liệu này, ở dạng máy đọc được |
 
@@ -20,7 +20,19 @@ Toàn bộ số liệu được đo trực tiếp trên khung gốc 1920×1080 c
 
 Bốn quy tắc A–D dưới đây do kênh tự đặt và **ghi đè lên phong cách của video gốc**. Phần nào bên dưới mâu thuẫn với bốn quy tắc này thì theo bốn quy tắc này.
 
-### A. Mọi nhân vật đứng nghiêng góc 3/4, mặt hướng sang phải
+### A. Mọi nhân vật đứng nghiêng góc 3/4; hướng mặt theo từng cảnh
+
+**Hướng phải chỉ là chuẩn của file vẽ, không phải của cảnh.** File gốc luôn vẽ mặt hướng phải để dùng chung một khung. Khi dựng cảnh thì chọn hướng cho hợp, cần hướng trái thì lật ngang cả nhân vật (kèm bàn tay và đồ đang cầm):
+
+- Hai người nói chuyện, thề nguyền, đối mặt: quay vào nhau.
+- Nhóm đông: quay về phía người đang nói hoặc việc đang xảy ra.
+- Đi đường, cưỡi ngựa: quay về hướng đang đi. Ra đi và trở về thì ngược hướng nhau.
+- Quay lưng lại nhau chỉ khi cảnh cần: chia tay, giận, giấu giếm.
+- Đứng một mình: quay về phía có khoảng trống hoặc vật đang nhìn.
+- Đồ vật có chữ thì không lật cùng nhân vật, vì chữ sẽ bị ngược.
+
+Các số liệu dưới đây tính cho bản vẽ hướng phải.
+
 
 Số liệu đo trên hai mẫu 3/4 của phim gốc là Mã Giám Sinh (14:43) và Kim Trọng (53:19). Cả hai đều quay sang trái, nên em lật ngang để ra số liệu cho hướng phải. Xem [05_goc-3-4-va-ban-tay.png](05_goc-3-4-va-ban-tay.png).
 
@@ -82,23 +94,24 @@ Các biểu cảm bắt buộc là **bình thường, vui, buồn, giận, ngạ
 Áp dụng từ 22/12/2026. Truyện lấy bối cảnh Trung Quốc, năm Gia Tĩnh triều Minh, nên nhân vật mặc đồ đời Minh. Quy tắc này ghi đè đường vạt áo chéo (mục A và mục 10), màu áo (mục 6) và đặc điểm tóc, áo, đạo cụ (mục 9).
 
 - **Tránh các nét của video gốc:** áo giao lĩnh vạt chéo, búi tóc tròn trên đỉnh đầu của nữ, mũ nho hai tầng, mũ trụ, đầu trọc của Giác Duyên, má cam viền cứng của Tú Bà.
+- **Tóc gọn cho cả bộ:** tóc là một khối liền với đầu, vén sau tai và búi hết lên. Không thả tóc sau lưng, không có lọn buông, lọn mai nhọn hay viền ngăn giữa tóc và đầu. Dải băng quấn đầu cắt khít theo viền tóc. Mỗi mái tóc có một vệt sáng và 2–3 nét sợi. Khung tóc chung là `re_ngoi` (nữ) và `chai_nguoc` (nam) trong `cong-cu/toc_mu.py`.
 - **Ngoại lệ:** Nguyễn Du là người Việt, đội khăn xếp và mặc áo ngũ thân.
 
 | Nhóm | Tóc, mũ | Áo |
 |---|---|---|
-| Kiều, Đạm Tiên | Song hoàn kế, tóc thả (Kiều); đoạ mã kế lệch sau, hoa sen (Đạm Tiên) | Áo đối khâm hai vạt song song, cài ngọc, váy mã diện xếp ly |
-| Thúy Vân | Tóc mây thả dài, cài hoa | Áo cổ đứng cài khuy, bỉ giáp không tay, váy mã diện |
+| Kiều, Đạm Tiên | Song hoàn kế, lược vàng (Kiều); búi tròn lệch sau, hoa sen (Đạm Tiên); búi thấp sát gáy khi Kiều mặc áo hầu, áo lam | Áo đối khâm hai vạt song song, cài ngọc, váy mã diện xếp ly |
+| Thúy Vân | Búi mây ba múi, cài hoa | Áo cổ đứng cài khuy, bỉ giáp không tay, váy mã diện |
 | Hoạn Thư | Địch kế (chụp tóc hình chóp), bộ trâm vàng | Áo cổ đứng, vân kiên thêu, váy mã diện |
 | Kiều phu nhân | Phượng quan lam thuý, tua ngọc | Áo đoàn lĩnh đỏ, hà bí |
 | Tú Bà | Mẫu đơn đầu độn phồng, hoa lớn | Đối khâm hoa, vân kiên |
 | Phụ nữ lớn tuổi | Búi lệch, dải mi lặc (Vương bà, Bạc Bà); khăn bao đầu cài hoa (bà mối) | Đối khâm, bỉ giáp hoặc áo ngắn với váy |
-| Nho sinh | Quan ngọc, tóc thả (Kim Trọng); nho cân có dải (Vương Quan) | Lan sam cổ tròn viền sẫm, dây tơ thắt lưng |
+| Nho sinh | Búi chụp quan ngọc (Kim Trọng); nho cân có dải (Vương Quan) | Lan sam cổ tròn viền sẫm, dây tơ thắt lưng |
 | Ông chủ, công tử | Mũ vuông tứ phương bình định cân (Vương ông, Mã Giám Sinh, Bạc Hạnh); Đông Pha cân (Sở Khanh); mũ quả dưa lục hợp (Thúc Sinh, Thúc ông) | Đạo bào đối khâm hoặc chiếu giáp |
 | Quan | Mũ ô sa hai cánh dài; sứ giả không cánh | Đoàn lĩnh, bổ tử, đai thẻ |
 | Lính, sai nha | Mũ sắt vành rộng tua đỏ; quân Từ Hải chít khăn đỏ; sai nha mũ chụp giắt lông công | Giáp vải đinh tán; sai nha áo đen, thắt lưng đỏ |
 | Gia nô, ngư phủ, lái đò | Khăn đầu rìu, nón lá | Áo cánh, áo tơi |
-| Từ Hải | Tóc bờm xoã, khăn đỏ, râu hùm | Giáp vảy, hộ tâm kính, áo choàng đỏ |
-| Nhà tu | Mũ ni (Giác Duyên); tóc bạc thả, dải băng (Tam Hợp) | Áo tràng, ca-sa hoặc thái cực |
+| Từ Hải | Búi cao buộc khăn đỏ, râu hùm | Giáp vảy, hộ tâm kính, áo choàng đỏ |
+| Nhà tu | Mũ ni (Giác Duyên); tóc bạc búi, mũ hoa sen, dải băng (Tam Hợp) | Áo tràng, ca-sa hoặc thái cực |
 
 Mã màu chính xác nằm trong `nhan-vat/cong-cu/danh_sach.py`, kiểu áo, mũ và tóc trong `trang_phuc.py`.
 
@@ -111,7 +124,7 @@ Mã màu chính xác nằm trong `nhan-vat/cong-cu/danh_sach.py`, kiểu áo, m�
 - **Nét viền đen ấm, dày đều**, không thay đổi độ dày theo lực tay.
 - **Tô màu phẳng**, phủ một lớp nhiễu giấy rất nhẹ. Gần như không có bóng đổ trên quần áo; tóc chỉ có vài đường nét sợi tối màu hơn.
 - **Bóng dưới chân**: một hình elip mờ màu tối, giúp nhân vật "đứng" trên nền.
-- **Luôn đứng góc 3/4, mặt hướng sang phải** (xem quy tắc A). Phim gốc chủ yếu vẽ mặt thẳng, nên các số đo ở mục 2 và 4 là số đo góc thẳng; khi vẽ thì quy đổi sang góc 3/4 theo quy tắc A.
+- **Luôn đứng góc 3/4.** File vẽ hướng phải, vào cảnh thì quay trái hoặc phải tuỳ cảnh (xem quy tắc A). Phim gốc chủ yếu vẽ mặt thẳng, nên các số đo ở mục 2 và 4 là số đo góc thẳng; khi vẽ thì quy đổi sang góc 3/4 theo quy tắc A.
 
 ## 2. Tỉ lệ cơ thể (chuẩn H = 100)
 

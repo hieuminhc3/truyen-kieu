@@ -2,7 +2,7 @@
 Mỗi kiểu áo là hàm(c) trả về nét vẽ bên trong khuôn thân; mỗi kiểu tóc, mũ trả về (lớp sau, (lớp dưới tai, lớp trên tai))."""
 from khung import *
 from toc_mu import *
-from toc_mu import _toc_mai, _sang
+from toc_mu import _toc_mai
 VG = '#D9AE52'
 
 # ---------- hoa văn ----------
@@ -94,52 +94,43 @@ def _vong(m, day=1.0, soc=True, chi=None):
     s += L(f'M4 6Q18 -8 40 {-10-t*.2}', 2.6, nhat(m, .4), 'opacity=".55"')
     if chi: s += L('M5 51C17 21 42 5 71 10C89 13 102 25 111 45', 2, chi)
     return s
-def _suong(m, y, may=False):
-    """Khối tóc dài thả sau lưng."""
-    if may: d = f'M2 30C-20 40 -14 58 -20 68C-32 80 -22 92 -28 104C-36 118 -24 126 -26 {y-12}C-24 {y+4} -8 {y-4} 0 {y+4}C10 {y+10} 22 {y+2} 34 {y+2}L98 124C112 116 104 106 114 96C120 84 110 76 114 60Z'
-    else: d = f'M2 30C-14 60 -18 100 -16 {y-4}Q4 {y+8} 34 {y+2}L96 122C108 108 110 84 112 56Z'
-    return P(d, m)+L(f'M-4 76C-12 96 -10 {y-26} -12 {y-10}M6 84C0 104 2 {y-26} 0 {y-6}', 1.3, nhat(m, .2))
 def toc_may(m, truoc=''):
-    """Tóc mây dày, gợn, thả dài (Thuý Vân)."""
-    a, (b, c) = re_ngoi(m)
-    phong = P('M4 82C-12 74 -4 62 -10 52C-18 38 -4 30 0 18C2 2 22 6 30 -4C42 -16 60 -4 72 -8C88 -14 96 0 106 8C120 16 112 30 118 40C122 52 112 58 112 66C108 52 98 46 90 41C82 36 75 30 71 21C66 34 50 45 26 50C20 55 19 66 17 78C13 86 8 86 4 82Z', m)
-    phong += L('M70 -7Q71 8 71 21', NN)+L('M64 2C52 22 30 34 8 42M56 -2C40 8 20 18 8 32M78 0C84 18 96 30 110 38', 1.3, dam(m, .6))+_sang(m)
-    return _suong(m, 158, True), (phong, truoc)
+    """Búi mây: ba múi tròn liền nhau trên đỉnh (Thuý Vân)."""
+    o = ((17, -5, 13), (37, -14, 16), (57, -8, 12.5))
+    b = ''.join(E(*k[:2], k[2], k[2], m, 2*N) for k in o)+''.join(E(*k[:2], k[2], k[2], m) for k in o)
+    b += L('M27 -3C22 -10 25 -15 28 -17M47 -4C50 -9 49 -14 47 -17', 1.4, dam(m, .5))+L('M29 -20Q33 -26 41 -26M8 -8Q11 -14 17 -14', 2.6, nhat(m, .36))
+    return b, (re_ngoi(m)[1][0], truoc)
 def khan_vuong(m, toc):
     """Khăn vuông chít đầu của người hầu, để lộ mái trước và đuôi gà."""
-    a = duoi_toc(toc)
     s = P('M0 50C-10 14 22 -10 56 -9C94 -9 118 16 113 48C104 24 90 11 71 8C42 3 16 20 0 50Z', m)+L('M8 20Q30 -2 62 -4M92 2Q106 14 110 30', 1.3, dam(m, .5))
-    return a+P('M4 44C-10 40 -18 46 -20 56L-10 60C-6 54 0 52 8 54Z', m), (re_ngoi(toc)[1][0]+s, '')
+    return bui_gay(toc, m), (re_ngoi(toc)[1][0]+s, '')
 
 # ---------- khăn, nón nam ----------
-def khan_xep(m, toc='#363032', truoc=''):
+def khan_xep(m, toc='#3E373C', truoc=''):
     """Khăn xếp nhiều nếp, chữ nhân trước trán, hở đỉnh đầu."""
     s = _toc_mai(toc)+P('M8 14C20 -16 92 -18 104 14Z', toc)+L('M40 -7Q56 -11 72 -7', 1.3, nhat(toc, .25))
     s += P('M-3 52C-10 30 -4 10 10 2C34 -9 84 -9 102 4C115 14 117 30 112 46C92 34 28 33 -3 52Z', m)
     k = dam(m, .5)
     s += L('M110 37C98 30 84 25 71 15M111 27C100 22 88 17 78 7M108 16C102 12 94 8 87 1', 1.5, k)+L('M-4 41C22 26 52 27 71 15C80 9 84 4 86 1M-5 30C18 16 46 17 62 9C68 6 71 3 73 -1M-2 18C16 8 36 8 48 2C52 0 54 -1 56 -3', 1.5, k)
     return '', (s+L('M2 10Q12 3 24 0', 2.4, nhat(m, .4), 'opacity=".6"'), truoc)
-def khan_dau_riu(m, toc='#363032'):
+def khan_dau_riu(m, toc='#3E373C'):
     """Khăn đầu rìu: quấn thấp, buộc múi vểnh trước trán."""
     s = _toc_mai(toc)+P('M0 40C2 -2 34 -8 58 -8C92 -8 112 14 111 40Z', toc)+L('M20 14Q34 0 54 -2M46 20Q52 6 66 -1M84 22Q86 10 80 0', 1.3, nhat(toc, .2))
     s += P('M-3 53C-7 44 -7 34 -3 27C24 14 88 12 110 23C116 30 116 40 112 47C92 35 30 34 -3 53Z', m)+L('M-5 40Q46 20 113 35', 1.4, dam(m, .5))
     s += P('M88 24C86 10 94 -2 106 -6C108 6 104 16 98 25Z', m)+P('M94 24C102 12 114 8 126 12C122 22 112 28 100 30Z', dam(m, .1))+E(95, 26, 6, 5.4, m, NN)
     return '', (s, '')
 # ---------- tóc nam ----------
-def bom_su_tu(m, khan='#A8322E'):
-    """Tóc xoã dựng như bờm, chít khăn đỏ."""
-    sau = P('M30 -2C4 -12 -16 6 -18 28C-30 34 -26 52 -24 58C-34 70 -28 84 -26 90C-34 102 -32 116 -36 126C-26 126 -18 122 -14 116C-14 124 -16 130 -18 136C-6 134 4 126 8 116C10 122 10 128 8 134C24 128 34 112 36 96L60 50Z', m)
-    sau += L('M-12 34C-20 54 -16 74 -20 104M-2 60C-10 80 -8 98 -10 112M8 84C6 98 10 106 12 114', 1.4, nhat(m, .2))
-    a, (b, c) = chai_nguoc(m)
-    top = P('M6 24C2 6 20 -12 42 -10C52 -18 70 -14 78 -8C96 -8 110 8 110 24C84 2 34 0 6 24Z', m)+L('M20 6C32 -4 44 -6 54 -4M62 -8C76 -6 88 0 96 10', 1.3, nhat(m, .2))
-    k = 'M-3 46C26 24 88 22 112 38'
-    s = b+top+P('M12 21C34 1 84 2 105 22L84 28H34Z', m, 0)+L(k, 8+2*NN)+L(k, 8, khan)+L('M-2 45C26 23 88 21 112 37', 1, dam(khan, .4))
-    sau += P('M4 44C-14 44 -28 54 -38 50C-34 62 -18 66 6 54Z', khan)+P('M6 48C-8 58 -18 74 -30 76C-20 84 -2 74 12 56Z', dam(khan, .15))
-    return sau, (s, '')
+def bui_cao(m, khan='#A8322E'):
+    """Búi cao buộc khăn đỏ, chít khăn ngang trán (Từ Hải)."""
+    b = P('M27 6C16 -10 22 -34 46 -35C70 -34 76 -10 64 6Z', m)+L('M36 -6C32 -16 36 -26 44 -29M54 -6C59 -14 58 -22 54 -27', 1.4, dam(m, .5))+L('M29 -14Q30 -25 39 -30', 2.6, nhat(m, .36))
+    b += L('M29 1Q46 -7 63 1', 7+2*NN)+L('M29 1Q46 -7 63 1', 7, khan)
+    k = 'M-8 50C26 23 88 21 118 42'
+    s = chai_nguoc(m)[1][0]+quanh_dau(L(k, 9+2*NN)+L(k, 9, khan)+L(k, 1, dam(khan, .4)), DINH_NAM)
+    return P('M4 42C-8 42 -16 48 -22 56L-12 59C-6 54 0 52 8 53Z', khan, NN)+P('M4 47C-6 52 -12 60 -14 69L-4 68C-2 60 4 56 10 55Z', dam(khan, .15), NN), (s+b, '')
 def rau_hum(m, da):
     """Râu hùm: tua nhọn quanh hàm, ria vểnh."""
-    d = ('M20 62L12 74L20 80L13 92L25 94L22 107L35 104L37 117L48 109L55 122L63 111L74 122L79 109L91 113L92 101L104 100L101 89L111 83L105 75L109 64'
-         'C105 74 100 79 92 80C86 77 80 76 75 78C70 76 60 77 53 81C40 80 30 74 27 60Z')
+    d = ('M14 54L12 76L20 82L13 92L25 94L22 107L35 104L37 117L48 109L55 122L63 111L74 122L79 109L91 113L92 101L104 100L101 89L111 83L105 75L109 64'
+         'C105 74 100 79 92 80C86 77 80 76 75 78C70 76 60 77 53 81C40 80 29 72 26 49Z')
     return P(d, m)+L('M32 90L38 100M50 98L56 109M88 92L84 102M70 101V111M98 86L95 93', 1.2, nhat(m, .25))+E(67, 86.4, 11, 5.6, da, 1.2)+P('M74 79C62 74 50 78 42 70C44 82 58 86 74 82Z', m, 1.4)+P('M76 79C84 75 94 77 101 69C101 80 90 85 76 82Z', m, 1.4)
 def ao_choang(m):
     return P('M34 90C6 100 -14 130 -26 178C-28 186 -34 190 -38 192Q-10 198 20 190L96 188Q118 198 142 190C136 186 134 180 132 172C126 134 108 104 80 90Z', m)+L('M-6 140Q-16 164 -20 188M124 150Q128 172 130 188', 1.4, dam(m, .45))
@@ -246,24 +237,35 @@ def bo_giap(c):
 KIEU_AO.update({'ngu-than': ngu_than, 'ao-canh': ao_canh, 'ao-trang': ao_trang, 'ao-giap': ao_giap, 'ao-toi': ao_toi, 'doi-kham': doi_kham, 'vay-ao': vay_ao, 'lan-sam': lan_sam, 'doan-linh': doan_linh, 'chieu-giap': chieu_giap, 'bo-giap': bo_giap})
 
 # ---------- tóc nữ ----------
-def duoi_toc(toc):
-    return P('M8 40C-14 44 -26 62 -25 84C-24 94 -30 100 -34 103C-20 106 -10 98 -9 86C-8 74 0 68 14 66Z', toc)+L('M2 48C-12 56 -18 70 -18 86C-18 92 -21 97 -24 100', 1.2, nhat(toc, .25))
-def _vong_toc(x, y, a, b, goc, m):
-    e = lambda w, c: f'<ellipse rx="{a}" ry="{b}" fill="none" stroke="{c}" stroke-width="{w}"/>'
-    return G(e(8+2*N, INK)+e(8, m)+L(f'M{-a} {b*.3}Q{-a-.5} {-b*.7} 0 {-b}', 1.4, nhat(m, .3)), f'translate({x} {y}) rotate({goc})')
+def bui_gay(toc, day):
+    """Búi tròn nhỏ sát gáy, buộc dải vải."""
+    return (E(-14, 63, 14, 13.5, toc, N)+L('M-20 70C-25 62 -19 54 -12 56C-6 58 -8 66 -13 65', 1.4, dam(toc, .5))+L('M-23.6 60Q-22 53.6 -16 52.6', 2.4, nhat(toc, .36))
+            + L('M-1 51Q-6.4 63 1 76', 5+2*NN)+L('M-1 51Q-6.4 63 1 76', 5, day))
+def _vong_toc(x, y, k, goc, m):
+    """Vòng tóc thuôn, chân cắm vào búi."""
+    d = 'M-6 4C-17 -8 -17 -33 0 -35C17 -33 17 -8 6 4ZM0 -9C-5 -13 -6.5 -24 0 -25.5C6.5 -24 5 -13 0 -9Z'
+    return G(P(d, m, them='fill-rule="evenodd"')+P('M-10.5 -14C-11.5 -22 -8.5 -29 -2.5 -31C-6.5 -27 -8.6 -21 -8.2 -14C-8.4 -12 -10.2 -12 -10.5 -14Z', nhat(m, .36), 0), f'translate({x} {y}) rotate({goc}) scale({k})')
 def _tua(x, y, m, n=3): return L(f'M{x} {y}V{y+n*5}', 1)+''.join(E(x, y+3+i*5, 1.8, 1.8, m, .9) for i in range(n))
 def song_hoan(m, truoc=''):
-    """Hai vòng tóc trên đỉnh, nửa dưới thả dài (thiếu nữ chưa chồng)."""
-    return _suong(m, 160)+_vong_toc(20, -7, 8, 14, -34, m)+_vong_toc(46, -14, 8, 15, 8, m), (re_ngoi(m)[1][0]+P('M22 10C26 0 42 -6 52 -2L52 5C42 3 32 7 26 14Z', VG, 1.8), truoc)
-def doa_ma(m, truoc='', lon=True):
-    """Đoạ mã kế: búi lớn đổ lệch ra sau, một lọn buông."""
-    sau = (P('M4 62C-10 84 -14 118 -8 150C-2 144 0 148 4 142C0 118 4 96 16 80Z', m)+L('M2 78C-6 98 -6 122 -4 138', 1.2, nhat(m, .2)) if lon else '')
-    sau += P('M30 -2C14 -18 -14 -14 -24 2C-34 20 -26 40 -10 42C4 44 14 34 20 22Z', m)+L('M24 2C8 -8 -10 -4 -16 8C-20 18 -14 28 -6 30M18 10C8 4 -4 6 -6 14', 1.4, nhat(m, .22))
-    return sau, (re_ngoi(m)[1][0]+L('M18 -2Q12 10 14 24', 3+2*1.6)+L('M18 -2Q12 10 14 24', 3, VG), truoc)
+    """Hai vòng tóc trên đỉnh, tóc vấn gọn hết lên (thiếu nữ chưa chồng)."""
+    luoc = 'M23 13.5C31 4.5 43 .5 56 2'
+    return _vong_toc(27, 7, .98, -36, m)+_vong_toc(45, 1, 1.02, 7, m), (re_ngoi(m)[1][0]+L(luoc, 5.4+2*1.7)+L(luoc, 5.4, VG), truoc)
+def doa_ma(m, truoc=''):
+    """Đoạ mã kế: một búi tròn ôm sát phía sau đỉnh đầu."""
+    b = G(E(0, 0, 19, 17, m, N)+L('M-8 7C-15 -1 -7 -11 2 -9C10 -7 9 3 2 3C-2 3 -3 -1 0 -3', 1.4, dam(m, .5))+L('M-13.6 -3Q-11 -11.6 -2 -13', 2.6, nhat(m, .36)), 'translate(4 1) rotate(-12)')
+    k = 'M4 25Q10 12 25 6'
+    return b, (re_ngoi(m)[1][0]+L(k, 3+2*1.6)+L(k, 3, VG), truoc)
+def bui_dao_co(m, day, ngoc='#A9D6BE'):
+    """Búi nhỏ đội liên hoa quan (mũ hoa sen của đạo gia), cài trâm ngang, dải băng ngang trán."""
+    b = P('M31 4C27 -12 34 -25 46 -25C58 -25 65 -12 61 4Z', m)
+    q = P('M29 4C22 -4 22 -12 25 -17C31 -15 34 -11 35 -7C36 -14 41 -19 46 -22C51 -19 56 -14 57 -7C58 -11 61 -15 67 -17C70 -12 70 -4 63 4Q46 -3 29 4Z', day, 2)+L('M35 -7Q36 -2 39 0M57 -7Q56 -2 53 0', 1.4, nhat(day, .4))
+    k = 'M-8 50C24 14 88 8 118 42'
+    s = re_ngoi(m)[1][0]+quanh_dau(L(k, 3.6+2*NN)+L(k, 3.6, day), DINH_NU)+E(71, 19, 4, 4.4, ngoc, 1.5)
+    return '', (s+b+q+L('M21 -2.6H71', 4.8)+L('M21 -2.6H71', 2.4, VG), '')
 def mi_lac(m, vien, ngoc='#A9D6BE'):
-    """Dải mi lặc quấn ngang trán."""
-    d = 'M1 47C22 21 50 24 71 20C90 23 104 32 112.5 44'
-    return L(d, 8+2*NN)+L(d, 8, m)+L('M2 44C22 18 50 21 71 17C90 20 104 29 112 41', 1.2, vien)+E(71, 20.5, 4, 4.8, ngoc, 1.5)+''.join(E(x, y, 1.6, 1.6, vien, .9) for x, y in ((30, 27), (50, 23.5), (89, 24.5), (102, 33)))
+    """Dải mi lặc quấn ngang trán, hai đầu khít viền tóc."""
+    d = 'M-8 56C18 20 50 24 71 20C90 23 108 34 118 48'
+    return quanh_dau(L(d, 8+2*NN)+L(d, 8, m)+L(d, 1.2, vien)+''.join(E(x, y, 1.6, 1.6, vien, .9) for x, y in ((29, 27.6), (50, 23.6), (89, 24.8), (102, 33))), DINH_NU)+E(71, 20.5, 4, 4.8, ngoc, 1.5)
 def dich_ke(m, luoi, truoc=''):
     """Địch kế: chụp tóc hình chóp của phụ nữ đã có chồng, cài bộ trâm vàng."""
     s = re_ngoi(m)[1][0]+P('M22 12C26 -14 38 -40 52 -42C66 -40 82 -16 88 8C68 -2 40 0 22 12Z', luoi)
@@ -291,31 +293,31 @@ def bao_dau(m, toc, truoc=''):
 _DAY = 'C92 33 28 32 -3 51'
 def mu_vuong(m, cao=26, truoc=''):
     """Tứ phương bình định cân: mũ vuông bốn góc."""
-    h = -cao; toc = '#363032'
+    h = -cao; toc = '#3E373C'
     s = _toc_mai(toc)+P(f'M-9 {h+7}L46 {h-5}L119 {h+5}L34 {h+16}Z', dam(m, .45))
     s += P(f'M-3 51L-9 {h+7}L34 {h+16}L32 37Q12 41 -3 51Z', dam(m, .15))+P(f'M32 37L34 {h+16}L119 {h+5}L112 46Q92 33 32 37Z', m)
     return '', (s+L('M-3 43Q12 32 32 28Q92 24 113 37', 1.5, nhat(m, .25))+L(f'M42 {h+20}L108 {h+12}', 1.8, nhat(m, .3), 'opacity=".7"'), truoc)
 def nho_can(m, truoc=''):
     """Nho cân: thân vuông thấp dần ra trước, hai dải mềm sau gáy."""
     sau = P('M4 44C-12 60 -20 82 -22 108L-12 111C-10 90 -2 72 12 58Z', m)+P('M8 48C-4 64 -8 84 -8 104L2 103C2 86 8 70 18 60Z', dam(m, .15))
-    s = _toc_mai('#363032')+P('M-3 51L2 -14Q4 -26 18 -28L66 -26Q76 -25 82 -14L100 8Q112 24 112 46'+_DAY+'Z', m)+L('M-2 40Q30 22 112 35M6 -12Q40 -20 78 -14L98 10M78 -14L74 24', 1.6, dam(m, .5))+L('M16 -21L60 -20', 2, nhat(m, .35), 'opacity=".7"')
+    s = _toc_mai('#3E373C')+P('M-3 51L2 -14Q4 -26 18 -28L66 -26Q76 -25 82 -14L100 8Q112 24 112 46'+_DAY+'Z', m)+L('M-2 40Q30 22 112 35M6 -12Q40 -20 78 -14L98 10M78 -14L74 24', 1.6, dam(m, .5))+L('M16 -21L60 -20', 2, nhat(m, .35), 'opacity=".7"')
     return sau, (s, truoc)
 def quan_ngoc(m, vang=VG, ngoc='#A9D6BE'):
-    """Tóc chải ngược, búi nhỏ chụp quan ngọc, nửa dưới thả sau lưng (công tử trẻ)."""
-    sau = P('M4 50C-12 74 -18 104 -16 146Q-8 150 -2 145Q6 150 14 142L30 90Z', m)+L('M-2 74C-10 100 -10 124 -10 138M6 82C0 104 2 122 2 138', 1.3, nhat(m, .22))
-    a, (b, c) = chai_nguoc(m)
-    k = P('M30 2C28 -12 32 -22 42 -26C52 -26 60 -18 59 0Z', m)+P('M27 4L31 -13Q36 -8 39 -20Q44 -29 50 -20Q53 -8 59 -13L62 3Q45 -4 27 4Z', vang, 2)+E(45, -10, 3.8, 5, ngoc, 1.5)+L('M20 -5H70', 4.2)+L('M20 -5H29M60 -5H70', 2, ngoc)+L('M29 1Q45 -6 60 0', 1.1, dam(vang, .4))
-    return sau, (b+k, c)
+    """Tóc chải ngược, búi hết lên, chụp quan ngọc (công tử trẻ)."""
+    k = P('M30 4C26 -12 32 -26 45 -26C58 -26 64 -12 60 4Z', m)
+    k += P('M27 5C28 -1 29.4 -6 31 -11C34 -7 38 -9 40 -14C41.6 -18.6 43 -21 45 -23C47 -21 48.4 -18.6 50 -14C52 -9 56 -7 59 -11C60.6 -6 62 -1 63 5C52 -.6 38 -.6 27 5Z', vang, 2)
+    k += E(45, -9.6, 3.6, 4.6, ngoc, 1.5)+L('M19 -3.4H71', 5)+L('M19 -3.4H71', 2.6, ngoc)+L('M32 -3.4H58', 5)+L('M32 -3.4H58', 2.6, vang)
+    return '', (chai_nguoc(m)[1][0]+k, '')
 def mu_dong_pha(m, truoc=''):
     """Đông Pha cân: ống cao bên trong, vách thấp bên ngoài hở góc trước."""
-    s = _toc_mai('#363032')+P('M12 40L7 -30Q56 -38 105 -30L102 38Z', m)+P('M7 -30Q56 -38 105 -30Q56 -23 7 -30Z', dam(m, .45), NN)+L('M66 -26L68 34', 1.4, dam(m, .45))
+    s = _toc_mai('#3E373C')+P('M12 40L7 -30Q56 -38 105 -30L102 38Z', m)+P('M7 -30Q56 -38 105 -30Q56 -23 7 -30Z', dam(m, .45), NN)+L('M66 -26L68 34', 1.4, dam(m, .45))
     s += P('M-3 51L-10 -6Q24 -12 56 -8L66 35Q24 35 -3 51Z', nhat(m, .1))+P('M112 46L119 -6Q98 -10 80 -8L74 34Q96 36 112 46Z', nhat(m, .1))+L('M-4 0Q24 -5 51 -2L60 30M113 0Q98 -3 85 -2L80 30', 1.3, nhat(m, .4))
     return '', (s, truoc)
-def mu_luc_hop(m, nut='#C8402F', toc='#363032', vien=None, truoc=''):
+def mu_luc_hop(m, nut='#C8402F', toc='#3E373C', vien=None, truoc=''):
     """Lục hợp mạo: mũ quả dưa sáu múi của thương nhân."""
     s = _toc_mai(toc)+E(56, -25, 5.6, 5.4, nut, 2)+P('M-2 50C-8 4 22 -21 55 -21C90 -21 118 4 112 45'+_DAY+'Z', m)+L('M55 -21Q26 0 20 38M55 -21Q50 6 52 33M55 -21Q88 0 92 36', 1.5, dam(m, .5))+L('M14 8Q24 -8 40 -13', 2.6, nhat(m, .4), 'opacity=".6"')
     return '', (s+L('M-3 45Q30 26 112 39', 7+2*NN)+L('M-3 45Q30 26 112 39', 7, vien or dam(m, .25)), truoc)
-def mu_dai(m, tua=None, day='#A63A2E', toc='#363032', bang=None):
+def mu_dai(m, tua=None, day='#A63A2E', toc='#3E373C', bang=None):
     """Đại mạo: chóp tròn, vành rộng, tua đỏ hoặc chuỗi quai."""
     s = _toc_mai(toc)+P('M20 46C40 36 90 36 108 46L104 26H16Z', toc)+E(55, 34, 73, 12, dam(m, .35), N)+P('M-18 32C-10 26 4 24 14 24H96C108 24 122 26 128 32C108 42 4 42 -18 32Z', m)
     s += P('M14 28C10 -6 26 -24 55 -24C86 -24 100 -6 96 28Q55 38 14 28Z', m)+L('M13 24Q55 34 97 24', 7+2*NN)+L('M13 24Q55 34 97 24', 7, bang or dam(m, .4))+L('M22 0Q30 -14 44 -18', 2.6, nhat(m, .45), 'opacity=".6"')
@@ -323,10 +325,10 @@ def mu_dai(m, tua=None, day='#A63A2E', toc='#363032', bang=None):
     return '', (s, L('M14 74C18 96 42 110 66 102', 3.4)+L('M14 74C18 96 42 110 66 102', 1.8, day))
 def mu_tao_le(m='#26242A', long='#4E8C86'):
     """Mũ tạo lệ của nha dịch: chụp cao, giắt lông công."""
-    s = _toc_mai('#363032')+P('M-3 51L8 -18Q12 -36 54 -37Q92 -36 98 -16L112 46'+_DAY+'Z', m)+L('M8 -18Q54 -30 98 -16M-2 41Q30 24 111 36', 1.6, nhat(m, .3))+L('M20 -27Q34 -31 46 -31', 2, nhat(m, .4), 'opacity=".7"')
+    s = _toc_mai('#3E373C')+P('M-3 51L8 -18Q12 -36 54 -37Q92 -36 98 -16L112 46'+_DAY+'Z', m)+L('M8 -18Q54 -30 98 -16M-2 41Q30 24 111 36', 1.6, nhat(m, .3))+L('M20 -27Q34 -31 46 -31', 2, nhat(m, .4), 'opacity=".7"')
     sau = G(P('M0 0C-14 -10 -34 -14 -46 -6C-44 6 -24 10 0 8Z', long)+L('M0 4Q-20 2 -38 -3', 1.2)+E(-34, -3, 6, 5, '#D9AE52', 1.4)+E(-34, -3, 3, 2.6, '#2F4A8C', 1), 'translate(12 8) rotate(24)')
     return sau, (s, '')
-def mu_o_sa(canh=True, m='#26242A', toc='#363032'):
+def mu_o_sa(canh=True, m='#26242A', toc='#3E373C'):
     """Mũ ô sa đời Minh: hai tầng tròn, cánh bầu dục dài."""
     la = lambda: E(30, 0, 27, 8, tron(m, '#8A8494', .22), 2)+L('M6 0H54M14 -5Q30 -1 48 -5M14 5Q30 1 48 5', 1, nhat(m, .35))
     s = _toc_mai(toc)+P('M18 10C16 -16 30 -30 54 -30C78 -30 90 -16 88 8Z', m)+P('M-2 51C-8 28 4 8 26 4C48 0 76 0 92 5C108 10 115 28 112 46'+_DAY+'Z', m)+L('M-2 42Q30 25 112 37', 1.6, nhat(m, .25))+L('M34 -22Q48 -26 62 -24', 2.4, nhat(m, .45), 'opacity=".7"')

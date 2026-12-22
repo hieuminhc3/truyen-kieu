@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "remotion",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "/Users/mac/Youtube/truyen-kieu/remotion", "run", "xem", "--", "--port=3000", "--no-open"],
+      "port": 3000
+    }
+  ]
+}

@@ -2,22 +2,31 @@
 from khung import *
 from math import cos, sin, radians
 
-def _sang(c, d='M24 20Q36 7 54 4'): return L(d, 3.2, nhat(c, .3), 'opacity=".55"')
+# Tóc gọn: một khối liền với đầu, vén sau tai, búi hết lên, không buông lọn (duyệt 22/12/2026)
+GAY = 'M12.6 84.4C5 81 -.6 70 -1.4 56C-2 38 8 15 26 6'              # viền sau đầu, từ gáy lên đỉnh
+DINH_NU = 'C40 -2 56 -4 70 -1.6C86 -3 100 4 106 15C112 27 113 44 110.6 62'
+DINH_NAM = 'C44 -5 76 -5 92 7C107 18 113 38 110.6 58'
+
+def _dau_toc(m, dinh, chan, sang, soi):
+    """chan: chân tóc, đi từ mép phải về trước tai (17.6; 58)."""
+    d = GAY+dinh+chan+'L13 60V72L14.4 73C14.6 77 14 81 12.6 84.4Z'
+    return (P(d, m, 0)+L(soi, 1.4, dam(m, .5))+P(sang, nhat(m, .36), 0)
+            + L(GAY+dinh+chan, N)+L('M14.4 73C14.6 77 14 81 12.6 84.4', N))
 
 def re_ngoi(m, bui='', truoc=''):
-    """Nữ trẻ: mái chia giữa ôm mặt."""
-    d = ('M4 80C-5 66 -7 24 26 6C44 -5 76 -5 92 7C109 19 115 40 111 62C106 50 98 46 90 41C82 36 75 30 71 21'
-         'C66 34 50 45 26 50C20 55 19 66 17 78C13 84 7 84 4 80Z')
-    s = (P(d, m)+_sang(m)+L('M69 -2Q70 10 71 21', NN)
-         + L('M66 2C54 24 28 34 5 42M60 0C42 12 20 20 6 30M77 3C84 20 96 32 109 40', 1.2, dam(m, .6)))
-    return bui, (s, truoc)
+    """Nữ: mái chia giữa, vén gọn sau tai."""
+    s = _dau_toc(m, DINH_NU, 'C107 52 99 46 91 41C83 36 76 30 71 21C65 34 49 43 30 46C24 48 20 52 17.6 58',
+                 'M15 34C21 22 35 13.4 52 11C39 17 28 25 22 35.4C20 39 13 38 15 34Z', 'M66 5C56 24 36 34 15 42M77 6C84 20 93 30 103 38')
+    return bui, (s+L('M70 -1.6Q70.6 10 71 21', NN), truoc)
 
-def chai_nguoc(m, bui='', truoc='', mai=True):
-    d = ('M4 78C-6 62 -7 24 26 6C44 -5 76 -5 92 7C109 19 115 36 111 54C108 44 96 36.5 62 36C42 36 27 41 24.5 51'
-         'C22 59 20 66 18 77C13 83 7 82 4 78Z')
-    s = (P(d, m)+_sang(m, 'M56 4Q76 2 92 16')
-         + L('M106 38C92 20 72 8 48 2M88 36C78 20 62 8 44 2M64 36C58 22 50 10 40 3M42 38C38 26 36 14 36 5M26 46C20 34 22 18 31 6M10 64C2 46 8 22 26 9', 1.2, dam(m, .6)))
-    return bui, (s, truoc)
+def chai_nguoc(m, bui='', truoc=''):
+    """Nam: chải ngược hết lên đỉnh đầu."""
+    return bui, (_dau_toc(m, DINH_NAM, 'C107 47 101 40 91 37C70 32 46 33 33 42C26 46 21 51 17.6 58',
+                 'M13 33C18 23 27 16 37 13C30 19 24 26 20.4 34.4C18.8 38 11 37.4 13 33Z', 'M38 5C28 14 18 27 13 44M46 6C44 16 43 25 43 34M55 5C68 12 81 22 89 33'), truoc)
+
+def quanh_dau(s, dinh):
+    """Dải băng quấn quanh đầu: cắt hai đầu dải vừa khít viền tóc."""
+    return f'<clipPath id="tt"><path d="{GAY+dinh}Z"/></clipPath><g clip-path="url(#tt)">{s}</g>'+L('M-1.4 56C-2 38 8 15 26 6'+dinh, N)
 
 def bui(x, y, r, m, soi=True):
     s = P(f'M{x-r} {y+r*.2}C{x-r} {y-r*.8} {x-r*.5} {y-r} {x} {y-r}C{x+r*.7} {y-r} {x+r} {y-r*.5} {x+r} {y+r*.1}C{x+r} {y+r*.8} {x+r*.5} {y+r} {x} {y+r}C{x-r*.6} {y+r} {x-r} {y+r*.8} {x-r} {y+r*.2}Z', m)
@@ -29,7 +38,7 @@ def hoa(x, y, r, m, nhuy='#E9B84F', n=5):
     return G(s+E(0, 0, r*.32, r*.32, nhuy, 1), f'translate({x} {y})')
 
 # ---------- mũ ----------
-def _toc_mai(m): return P('M0 44C-3 58 -1 72 4 79C8 83 14 82 17.5 77C19 66 20 58 25 46L20 34H2Z', m)
+def _toc_mai(m): return P('M0 40C-3 58 0 76 12.6 84.4C14 81 14.6 77 14.4 73L13 60L17.6 58C19.4 53 22 48 28 42.6L32 28H2Z', m)
 
 def non_la(m='#D9BE85', toc='#5A5052'):
     s = _toc_mai(toc)+P('M20 40C40 30 90 30 108 40L104 24H16Z', toc)
@@ -49,8 +58,8 @@ def rau_dai(m, dai=42):
     return P(d, m)+L(f'M56 97Q58 {100+dai*.4} 64 {100+dai*.75}M70 96Q71 {100+dai*.4} 69 {100+dai*.75}M83 96Q82 {100+dai*.25} 76 {100+dai*.6}', 1.2, dam(m, .35))
 def rau_quai_non(m, da, dai=24):
     y = 100+dai
-    d = (f'M18 60C12 74 12 88 18 96Q18 104 26 106Q28 114 37 114Q41 {y-3} 50 {y-5}Q58 {y+4} 66 {y-1}Q76 {y+3} 82 {y-6}Q92 {y-6} 95 111Q104 109 105 100Q112 92 109 64'
-         'C107 74 101 78 92 79C86 76 80 75.5 75 77.5C70 75.5 60 76 54 80C40 80 27 74 25 58Z')
+    d = (f'M14 54C12 70 12 88 18 96Q18 104 26 106Q28 114 37 114Q41 {y-3} 50 {y-5}Q58 {y+4} 66 {y-1}Q76 {y+3} 82 {y-6}Q92 {y-6} 95 111Q104 109 105 100Q112 92 109 64'
+         'C107 74 101 78 92 79C86 76 80 75.5 75 77.5C70 75.5 60 76 54 80C40 80 28 72 26 49Z')
     return P(d, m)+L(f'M30 90Q34 100 42 104M50 98Q54 108 60 111M88 92Q88 102 82 108M70 100Q71 108 70 114M100 86Q100 92 97 97', 1.2, nhat(m, .22))+E(67, 86.2, 11, 5.6, da, 1.2)
 def lun_phun(m='#1C1210'):
     return L('M59 79.4l-1.6 1.8M63 78.6l-1.2 2M80 78.2l1 2M84 78.8l1.4 1.8M68 78.4l-.4 1.8', 1, m)

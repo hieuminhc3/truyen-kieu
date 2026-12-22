@@ -6,8 +6,8 @@
 **Cách đọc mỗi cảnh**
 - **Nền:** mã bối cảnh (xem danh sách bên dưới), sau dấu `:` là biến thể ánh sáng. Nhiều nền ngăn bởi `|` nghĩa là đổi nền trong cùng cảnh, theo thứ tự.
 - **Nhân vật:** tên(biểu cảm). Biểu cảm theo bộ 7 của kênh: `bt` bình thường, `vui`, `buon`, `gian` gian xảo, `ngac-nhien`, `so`, `khoc`. Dấu `→` là đổi biểu cảm giữa cảnh.
-- Mọi nhân vật đứng góc 3/4 quay sang phải, không có tay; "bàn tay nổi" chỉ hiện khi ghi rõ.
-- **Chữ trên hình:** câu thơ hiện bằng chữ thư pháp đúng lúc đọc. Ở điểm lặng thì chỉ còn nhạc và chữ.
+- Mọi nhân vật đứng góc 3/4, quay trái hay phải tuỳ cảnh (hai người đối thoại thì quay vào nhau), không có tay; "bàn tay nổi" chỉ hiện khi ghi rõ.
+- **Chữ trên hình:** câu thơ hiện bằng chữ thư pháp đúng lúc đọc. Ở điểm lặng thì chỉ còn nhạc và chữ. Kiểu chữ đã duyệt: phông Playball trên vệt cọ màu giấy dó ở phía trên khung, mỗi lần tối đa hai dòng; chữ đang đọc màu đỏ son, đọc xong ngả màu mực. Cảnh có trăng thì đặt trăng tránh vệt chữ.
 
 ---
 

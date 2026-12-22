@@ -6,7 +6,7 @@ from trang_phuc import *
 from trang_phuc import _tua
 
 NU, NU2, NAM, SAM, GIA, PHAN = '#E8C2AB', '#EFC3AC', '#E5BEAF', '#CFAF99', '#D8A89F', '#F2E5DC'
-DEN, NAU, DAM, BAC = '#3B3238', '#5A3E3B', '#332D30', '#88787B'
+DEN, NAU, DAM, BAC = '#463B44', '#5A3E3B', '#3E373C', '#88787B'
 NV = {}
 def them(ma_nv, ten, **k): NV[ma_nv] = (ten, k)
 khuyen_tai = lambda m: L('M9.5 74V77.5', 1.2)+E(9.5, 80, 2.4, 2.8, m, 1)
@@ -18,7 +18,7 @@ nu = dict(than='chu-a', mi=True, gan=(58, 47))
 tram_ngoc = hoa(24, 14, 6.5, '#F6E3E8')+hoa(36, 5, 5, '#F2B8C4')
 them('thuy-kieu', 'Thúy Kiều', **nu, da=NU, ao='#B49CCB', vien='#F1E8F6', trong='#F6D9D6', vay='#E9A6A0', ngoc='#A9D6BE', toc=song_hoan(DEN, tram_ngoc), **{'kieu-ao': 'doi-kham', 'vien-hoa': '#8E6FB0', 'vay-vien': '#F6E3C0', 'hoa-tai': khuyen_tai('#A9D6BE')})
 them('thuy-kieu-hoa-no', 'Kiều – áo hầu (Hoa nô)', **nu, da=NU, ao='#56657F', that='#8A7A60', vay=True, toc=khan_vuong('#7A6650', DEN), va=P('M88 128L98 126L99 137L89 138Z', '#7A86A0', 1.2)+L('M87 131l3 0M88 135l3 0M97 129l3 0M97 134l3 0', 1), **{'kieu-ao': 'ao-canh', 'quan-mau': '#3A3540'})
-them('thuy-kieu-ao-xam', 'Kiều – áo lam cửa Phật', **nu, da=NU, ao='#97A5AE', vien='#B4C0C7', toc=(duoi_toc(DEN)+P('M-8 56L4 50L8 60L-6 66Z', '#8FA0AA', 1.6), re_ngoi(DEN)[1]), **{'kieu-ao': 'ao-trang', 'tren-than': chuoi_hat('#8A5A34')})
+them('thuy-kieu-ao-xam', 'Kiều – áo lam cửa Phật', **nu, da=NU, ao='#97A5AE', vien='#B4C0C7', toc=(bui_gay(DEN, '#8FA0AA'), re_ngoi(DEN)[1]), **{'kieu-ao': 'ao-trang', 'tren-than': chuoi_hat('#8A5A34')})
 them('thuy-kieu-phu-nhan', 'Kiều – phu nhân Từ Hải', **nu, da=NU, ao='#B2302F', vien='#E2B95C', toc=phuong_quan(DEN), **{'kieu-ao': 'doan-linh', 'ha-bi': ('#25506E', '#E8C261'), 'chan': '#2F6E5C', 'hoa-tai': khuyen_tai('#BFE0CC')})
 
 # ===== Nhà họ Vương, Kim Trọng =====
@@ -26,7 +26,7 @@ them('thuy-van', 'Thúy Vân', **nu, da=NU2, ao='#F6B9BD', co='#FFF6EC', vay='#F
      **{'kieu-ao': 'vay-ao', 'giap-vien': '#FCE9DC', 'vay-vien': '#E98A94', 'mat-trang': False, 'ma-dam': 1.5})
 them('vuong-quan', 'Vương Quan', **nam, ao='#A9C79A', vien='#3F5A48', may=1.4, toc=nho_can('#3A4A42'), **{'kieu-ao': 'lan-sam'})
 them('vuong-ong', 'Vương ông', than='tru', da=GIA, ao='#4F5D78', vien='#A9B4C8', trong='#D9D3C6', may=1.4, nep=nep_nhan(GIA, tran=False, ma=False), rau=rau_ba_chom('#6E6468', 22), toc=mu_vuong('#2E3548', 14), van=('tho', '#64738F', '#8391AC'), day='#D9C9A0', **{'kieu-ao': 'doi-kham', 'mieng-y': 4, 'ma-dam': .6, 'mau-may': '#51494D'})
-them('vuong-ba', 'Vương bà', than='thon', mi=True, gan=(58, 47), da='#DDB3A5', ao='#9A6B4C', vien='#E3CDA8', vay='#6A7A6A', nep=nep_nhan('#DDB3A5', tran=False), toc=doa_ma('#6A5F64', mi_lac('#4C2F3C', VG), lon=False), **{'kieu-ao': 'doi-kham', 'vay-vien': '#C9B48A', 'hoa-tai': khuyen_tai(VG)})
+them('vuong-ba', 'Vương bà', than='thon', mi=True, gan=(58, 47), da='#DDB3A5', ao='#9A6B4C', vien='#E3CDA8', vay='#6A7A6A', nep=nep_nhan('#DDB3A5', tran=False), toc=doa_ma('#6A5F64', mi_lac('#4C2F3C', VG)), **{'kieu-ao': 'doi-kham', 'vay-vien': '#C9B48A', 'hoa-tai': khuyen_tai(VG)})
 them('kim-trong', 'Kim Trọng', **nam, ao='#6FBFC2', vien='#24506A', may=1.5, van=('may', '#B5E2E0'), toc=quan_ngoc(DAM), **{'kieu-ao': 'lan-sam', 'day': '#F3E3B8'})
 def quan(ao, tu, **k): return {**dict(than='tru', ao=ao, toc=mu_o_sa(), **{'kieu-ao': 'doan-linh', 'bo-tu': bo_tu_lon(tu)}), **k}
 them('kim-trong-ao-quan', 'Kim Trọng – áo quan', **quan('#2F6F9A', '#7C2C30', da=NAM, may=1.5))
@@ -61,9 +61,9 @@ them('ung', 'Ưng (gia nô nhà Hoạn)', than='tru', ao='#2F3E48', that='#B5392
 mu_ni = lambda m: (P('M10 70C-6 76 -12 96 -10 116Q10 124 34 118L90 112C104 104 110 88 110 66Z', dam(m, .1)),
                    (P('M8 96C-10 74 -14 22 22 2C44 -11 84 -11 98 6C114 22 119 50 111 78C110 58 104 44 92 37C74 30 46 32 33 44C24 56 23 78 28 101C20 102 12 100 8 96Z', m)+L('M28 99C24 78 25 57 34 45C47 33 74 31 92 38', 1.4, dam(m, .4))+L('M16 24Q32 6 54 0M2 60Q4 38 14 28', 1.3, dam(m, .4)), ''))
 them('giac-duyen', 'Giác Duyên', than='thon', ao='#A9774A', vien='#C49463', da='#DDB0A4', mi=True, nep=nep_nhan('#DDB0A4', tran=False), toc=mu_ni('#B98552'), **{'kieu-ao': 'ao-trang', 'ca-sa': '#D9982F', 'kin-tai': True, 'gan': (40, 47)})
-them('bac-ba', 'Bạc Bà', than='thon', da='#D3A294', ao='#C9A06A', vay='#6A3038', giap='#3F5A48', may=2, nep=nep_nhan('#D3A294', tran=False), rau=E(84, 88, 1.6, 1.6, INK), gan=(58, 47), toc=doa_ma('#8E8286', mi_lac('#8A3A2E', VG, '#E0B95A')+hoa(16, 10, 7, '#C8463E'), lon=False), **{'kieu-ao': 'vay-ao', 'giap-vien': '#C08A3E', 'gian-xao': True, 'may-gat': True, 'mat-vui': 'hip', 'cuoi-to': True, 'hoa-tai': khuyen_tai(VG)})
+them('bac-ba', 'Bạc Bà', than='thon', da='#D3A294', ao='#C9A06A', vay='#6A3038', giap='#3F5A48', may=2, nep=nep_nhan('#D3A294', tran=False), rau=E(84, 88, 1.6, 1.6, INK), gan=(58, 47), toc=doa_ma('#8E8286', mi_lac('#8A3A2E', VG, '#E0B95A')+hoa(16, 10, 7, '#C8463E')), **{'kieu-ao': 'vay-ao', 'giap-vien': '#C08A3E', 'gian-xao': True, 'may-gat': True, 'mat-vui': 'hip', 'cuoi-to': True, 'hoa-tai': khuyen_tai(VG)})
 them('bac-hanh', 'Bạc Hạnh', than='tru', da='#E2BBA8', ao='#5A5034', giap='#8C8A46', may=1.7, rau=lun_phun(), toc=mu_vuong('#5A4430', 12), **{'kieu-ao': 'chieu-giap', 'giap-vien': '#4A3A28', 'gian-xao': True, 'may-gat': True, 'mi-sup': True, 'gan': (30, 54), 'mo-hoi': (100, 53)})
-them('tu-hai', 'Từ Hải', than='to', ao='#7E6A4E', vien='#8E2F2A', da=SAM, may=3, rau=rau_hum(DAM, SAM), toc=bom_su_tu(DAM), **{'kieu-ao': 'ao-giap', 'sau-lung': ao_choang('#9A2F2C'), 'mieng-y': 3.4, 'ma': None, 'gan': (36, 50), 'mo-hoi': (101, 50)})
+them('tu-hai', 'Từ Hải', than='to', ao='#7E6A4E', vien='#8E2F2A', da=SAM, may=3, rau=rau_hum(DAM, SAM), toc=bui_cao(DAM), **{'kieu-ao': 'ao-giap', 'sau-lung': ao_choang('#9A2F2C'), 'mieng-y': 3.4, 'ma': None, 'gan': (36, 50), 'mo-hoi': (101, 50)})
 them('quan-linh-tu-hai', 'Quân lính Từ Hải', than='tru', da='#D6B09C', ao='#7A5A3C', vien='#B5392E', that='#3A3230', may=2, toc=khan_dau_riu('#B5392E'), **{'kieu-ao': 'bo-giap', 'dinh': '#C9C2B0', 'gan': (30, 47)})
 # ===== Hồi 7 =====
 them('ho-ton-hien', 'Hồ Tôn Hiến', **quan('#A82E34', '#2B3E63', than='to', da='#E3B9A8', may=1.8, nep=nep_nhan('#E3B9A8', tran=False, ma=False), rau=ria(DAM, 1.2)+rau_de(DAM, 13)), **{'mieng-y': 4.5, 'gian-xao': True, 'mi-sup': True, 'mat-vui': 'hip', 'the': '#EFE9DC'})
@@ -73,9 +73,8 @@ them('lai-do', 'Lái đò', than='tru', ao='#B08A4E', da='#C99F86', may=1.8, nep
 # ===== Hồi 8 =====
 bat_quai = E(38, 146, 10, 10.5, '#F4EFE0', NN)+P('M38 135.5A10 10.5 0 0 1 38 156.5A5 5.2 0 0 1 38 146A5 5.2 0 0 0 38 135.5Z', '#2F3A48', 0)+E(38, 140.8, 1.5, 1.5, '#2F3A48')+E(38, 151.2, 1.5, 1.5, '#F4EFE0')
 trang = '#DAD6D4'
-_t = re_ngoi(trang)
 them('tam-hop', 'Tam Hợp đạo cô', than='thon', ao='#E9E4D2', vien='#3E6A78', da='#E3BDAE', mi=True, nep=nep_nhan('#E3BDAE', tran=False), gan=(58, 47),
-     toc=(P('M2 30C-14 60 -20 110 -14 166Q4 174 24 166L96 130C108 108 110 84 112 56Z', trang)+L('M-4 80C-12 110 -8 140 -8 160M6 90C0 116 4 140 4 162', 1.3, dam(trang, .35)), (_t[1][0]+L('M1 42C24 12 88 6 113 36', 6.4)+L('M1 42C24 12 88 6 113 36', 3.4, '#3E6A78')+E(71, 17, 4, 4.4, '#7FC0A4', 1.5), '')),
+     toc=bui_dao_co(trang, '#3E6A78'),
      **{'kieu-ao': 'ao-trang', 'hoa-ao': bat_quai, 'mau-may': '#8C8486'})
 them('ngu-phu', 'Ngư phủ (người thứ nhất)', than='tru', ao='#7A4E34', that='#C9B48A', da='#C2957A', may=2.2, rau=rau_quai_non('#4A4042', '#C2957A', 2), toc=non_la('#CDAF76', DAM), **{'kieu-ao': 'ao-canh', 'mieng-y': 3.2, 'ma': None, 'gan': (32, 52), 'mo-hoi': (99, 52)})
 them('ngu-phu-2', 'Ngư phủ (người thứ hai)', than='tru', ao='#A89468', that='#5F7A80', da='#CFA58B', may=2, toc=khan_dau_riu('#5F7A80'), va=P('M84 126L96 124L97 137L85 138Z', '#8A7650', 1.2), **{'kieu-ao': 'ao-canh', 'ho-nguc': True, 'quan-mau': '#54483C', 'gan': (32, 47)})

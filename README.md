@@ -5,13 +5,15 @@ truyen-kieu/
 ├─ kich-ban/
 │  ├─ kich-ban-loi-doc.md          bản lời đọc ĐANG DÙNG (kể theo trình tự truyện, 10 hồi, ≈43 phút)
 │  ├─ loi-doc-tron.txt             lời đọc trơn, không ký hiệu
-│  ├─ loi-doc-tach/                14 file để tạo giọng (ElevenLabs), thơ đã thêm dấu ngắt nhịp; 00_ là file nghe thử
+│  ├─ loi-doc-tach/                15 file để tạo giọng (ElevenLabs v4), đã thêm dấu ngắt nhịp và chỉ dẫn giọng; 00_ là file nghe thử
 │  ├─ nhip-tho.md                  bảng nhịp đọc của toàn bộ thơ
 │  └─ _ban-cu/                     bản đã bỏ, chỉ để tra lại (bản "10 lời hứa")
 ├─ nhan-vat/                       nhân vật của kênh (37 bản vẽ + bàn tay, xem nhan-vat/README.md)
 │  └─ quy-tac-ve/                  QUY-TAC-VE-NHAN-VAT.md + spec.json + sơ đồ 01–06
 ├─ con-vat/                        5 con ngựa, chim én (xem con-vat/README.md)
 ├─ do-vat/                         đồ vật trong storyboard + công cụ vẽ (xem do-vat/README.md)
+├─ giong-doc/                      file giọng đọc, cùng tên với file lời trong kich-ban/loi-doc-tach/
+├─ remotion/                       dự án dựng video; xem thử: `npm run xem` (xem remotion/README.md)
 ├─ boi-canh/                       ảnh nền của kênh (đang làm mới từ đầu, tạo khi có bối cảnh đầu tiên)
 └─ tham-khao/                      tư liệu từ video của kênh khác, chỉ để tham khảo
    ├─ video-goc_3BNohmGRH34.mp4    video gốc (53:40)
