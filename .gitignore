@@ -1,0 +1,5 @@
+# Video gốc của kênh khác, 971 MB (GitHub giới hạn 100 MB/file) - chỉ giữ trên máy
+tham-khao/*.mp4
+
+__pycache__/
+*.pyc

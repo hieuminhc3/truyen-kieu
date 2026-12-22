@@ -1,0 +1,591 @@
+{
+ "unit": "H = chiều cao đầu (đỉnh sọ/đỉnh mũ → cằm, không tính búi/trâm)",
+ "reference": {
+  "character": "Thúy Kiều",
+  "frame": "53:19",
+  "resolution": "1920x1080",
+  "H_px": 195
+ },
+ "body": {
+  "total_height_H": {
+   "std": 1.92,
+   "range": [
+    1.8,
+    2.13
+   ]
+  },
+  "head_share_of_total": {
+   "std": 0.52,
+   "range": [
+    0.47,
+    0.55
+   ]
+  },
+  "body_height_H": {
+   "std": 0.92,
+   "range": [
+    0.8,
+    1.0
+   ]
+  },
+  "head_width_H": {
+   "std": 1.1,
+   "range": [
+    0.99,
+    1.1
+   ]
+  },
+  "bun_above_crown_H": {
+   "std": 0.1,
+   "range": [
+    0.08,
+    0.17
+   ]
+  },
+  "shoulder_width_of_head_width": 0.5,
+  "belt_pos_of_body_height": {
+   "female_young": [
+    0.35,
+    0.4
+   ],
+   "male_or_elder": [
+    0.5,
+    0.57
+   ]
+  },
+  "belt_thickness_H": 0.06
+ },
+ "body_types_base_width_of_head_width": {
+  "female_A_line": [
+   0.77,
+   0.81
+  ],
+  "male_column": [
+   0.82,
+   1.05
+  ],
+  "elder_slim": 0.77,
+  "warrior_big": 1.2,
+  "madam_bell": 1.37
+ },
+ "face_from_crown_H": {
+  "hairline": [
+   0.45,
+   0.5
+  ],
+  "brow": 0.55,
+  "eye_center": {
+   "std": 0.65,
+   "range": [
+    0.58,
+    0.67
+   ]
+  },
+  "nose": 0.74,
+  "mouth": 0.83,
+  "chin": 1.0
+ },
+ "face_sizes_H": {
+  "eye_spacing_centers": {
+   "std": 0.37,
+   "range": [
+    0.3,
+    0.37
+   ]
+  },
+  "iris_w": 0.08,
+  "iris_h": 0.1,
+  "eye_w_with_white": 0.13,
+  "brow_len": 0.11,
+  "nose": 0.03,
+  "mouth_w": 0.13,
+  "ear_h": 0.15,
+  "blush_d": 0.16,
+  "blush_below_eye": 0.12,
+  "blush_d_tuba_hard": 0.19
+ },
+ "lines": {
+  "color": "#1C1210",
+  "outer_pct_H": 0.025,
+  "inner_pct_H": [
+   0.015,
+   0.02
+  ],
+  "face_pct_H": 0.015,
+  "outer_px_at_H195": 5
+ },
+ "staging_1080p": {
+  "group_wide": {
+   "char_height_px": 375,
+   "H_px": 195,
+   "ground_y": 880
+  },
+  "medium": {
+   "char_height_px": [
+    445,
+    460
+   ],
+   "H_px": 236,
+   "ground_y": 940
+  },
+  "lineup_center_spacing_H": [
+   1.2,
+   1.3
+  ],
+  "shadow": {
+   "width_of_body_base": 1.2,
+   "height_H": 0.08,
+   "opacity": 0.3
+  }
+ },
+ "ghost": {
+  "opacity": [
+   0.5,
+   0.6
+  ],
+  "tint": "cool blue",
+  "glow": true
+ },
+ "measurements": [
+  {
+   "name": "Thúy Kiều",
+   "frame": "53:19",
+   "H": 195,
+   "total": 375,
+   "head_w_H": 1.1,
+   "base_w_of_head": 0.77,
+   "eye_y_H": 0.65,
+   "eye_gap_H": 0.37
+  },
+  {
+   "name": "Thúy Vân",
+   "frame": "53:19",
+   "H": 190,
+   "total": 367,
+   "head_w_H": 1.04,
+   "base_w_of_head": 0.81,
+   "eye_y_H": 0.67,
+   "eye_gap_H": 0.37
+  },
+  {
+   "name": "Kim Trọng (có mũ)",
+   "frame": "53:19",
+   "H": 196,
+   "total": 413,
+   "head_w_H": 0.93,
+   "base_w_of_head": 1.05,
+   "eye_y_H": 0.72,
+   "eye_gap_H": 0.37
+  },
+  {
+   "name": "Từ Hải",
+   "frame": "53:19",
+   "H": 220,
+   "total": 397,
+   "head_w_H": 0.89,
+   "base_w_of_head": 1.2,
+   "eye_y_H": 0.53,
+   "eye_gap_H": 0.3
+  },
+  {
+   "name": "Tú Bà",
+   "frame": "53:19",
+   "H": 172,
+   "total": 367,
+   "head_w_H": 1.05,
+   "base_w_of_head": 1.37,
+   "eye_y_H": 0.58,
+   "eye_gap_H": 0.35
+  },
+  {
+   "name": "Giác Duyên",
+   "frame": "53:19",
+   "H": 197,
+   "total": 377,
+   "head_w_H": 1.09,
+   "base_w_of_head": 0.77,
+   "eye_y_H": 0.62,
+   "eye_gap_H": 0.33
+  },
+  {
+   "name": "Mã Giám Sinh (có mũ)",
+   "frame": "34:31",
+   "H": 243,
+   "total": 460,
+   "head_w_H": 0.78,
+   "base_w_of_head": 1.05,
+   "eye_y_H": 0.68,
+   "eye_gap_H": 0.3
+  },
+  {
+   "name": "Bạc Hạnh",
+   "frame": "34:31",
+   "H": 236,
+   "total": 443,
+   "head_w_H": 0.99,
+   "base_w_of_head": 0.82,
+   "eye_y_H": 0.61,
+   "eye_gap_H": 0.36
+  }
+ ],
+ "palette": [
+  {
+   "label": "Da (Kiều)",
+   "hex": "#E5BFA8",
+   "sample": "t_53-19.jpg@960,615"
+  },
+  {
+   "label": "Da (Vân)",
+   "hex": "#EFBFA8",
+   "sample": "t_53-19.jpg@700,615"
+  },
+  {
+   "label": "Da (Kim Trọng)",
+   "hex": "#E5BEAF",
+   "sample": "t_53-19.jpg@1215,570"
+  },
+  {
+   "label": "Da nam (Từ Hải)",
+   "hex": "#CFAF99",
+   "sample": "t_53-19.jpg@450,560"
+  },
+  {
+   "label": "Da/đầu trọc (Giác Duyên)",
+   "hex": "#D8A89F",
+   "sample": "t_53-19.jpg@1700,560"
+  },
+  {
+   "label": "Mặt phấn (Tú Bà)",
+   "hex": "#F2E5DC",
+   "sample": "t_53-19.jpg@235,570"
+  },
+  {
+   "label": "Tóc (Kiều)",
+   "hex": "#443A40",
+   "sample": "t_53-19.jpg@960,535"
+  },
+  {
+   "label": "Tóc (Vân)",
+   "hex": "#5A3E3B",
+   "sample": "t_53-19.jpg@700,545"
+  },
+  {
+   "label": "Tóc (Từ Hải)",
+   "hex": "#363032",
+   "sample": "t_53-19.jpg@480,520"
+  },
+  {
+   "label": "Mũ (Kim Trọng)",
+   "hex": "#433E44",
+   "sample": "t_53-19.jpg@1200,500"
+  },
+  {
+   "label": "Nét viền ngoài",
+   "hex": "#1C1210",
+   "sample": "t_53-19.jpg@1210,877"
+  },
+  {
+   "label": "Tròng mắt",
+   "hex": "#241619",
+   "sample": "t_53-19.jpg@941,635"
+  },
+  {
+   "label": "Má hồng (Vân)",
+   "hex": "#EBB29F",
+   "sample": "t_53-19.jpg@645,660"
+  },
+  {
+   "label": "Má cam (Tú Bà)",
+   "hex": "#E67A53",
+   "sample": "t_53-19.jpg@195,635"
+  },
+  {
+   "label": "Môi đỏ (Tú Bà)",
+   "hex": "#BF513B",
+   "sample": "t_53-19.jpg@240,649"
+  },
+  {
+   "label": "Áo xanh ngọc (Kiều)",
+   "hex": "#B9CDB2",
+   "sample": "t_53-19.jpg@990,872"
+  },
+  {
+   "label": "Áo vàng nhạt (Vân)",
+   "hex": "#F1C98B",
+   "sample": "t_53-19.jpg@700,815"
+  },
+  {
+   "label": "Áo lam (Kim Trọng)",
+   "hex": "#475A78",
+   "sample": "t_53-19.jpg@1260,810"
+  },
+  {
+   "label": "Áo lam đậm (Hoạn Thư)",
+   "hex": "#414E7B",
+   "sample": "t_53-19.jpg@1450,810"
+  },
+  {
+   "label": "Áo xám (Từ Hải)",
+   "hex": "#65696C",
+   "sample": "t_53-19.jpg@450,830"
+  },
+  {
+   "label": "Đai nâu (Từ Hải)",
+   "hex": "#604939",
+   "sample": "t_53-19.jpg@450,772"
+  },
+  {
+   "label": "Áo cam (Tú Bà)",
+   "hex": "#DA9945",
+   "sample": "t_53-19.jpg@200,790"
+  },
+  {
+   "label": "Áo nâu xám (Giác Duyên)",
+   "hex": "#7A6F6D",
+   "sample": "t_53-19.jpg@1700,830"
+  },
+  {
+   "label": "Áo xanh rêu (Mã Giám Sinh)",
+   "hex": "#38505A",
+   "sample": "t_34-31.jpg@280,900"
+  },
+  {
+   "label": "Áo trắng (Sở Khanh)",
+   "hex": "#E8E8E8",
+   "sample": "t_34-31.jpg@960,1000"
+  },
+  {
+   "label": "Áo nâu (Bạc Bà)",
+   "hex": "#513935",
+   "sample": "t_34-31.jpg@1290,930"
+  },
+  {
+   "label": "Áo xám nhạt (Bạc Hạnh)",
+   "hex": "#7B8084",
+   "sample": "t_34-31.jpg@1600,880"
+  },
+  {
+   "label": "Tóc bạc (Bạc Bà)",
+   "hex": "#88787B",
+   "sample": "t_34-31.jpg@1290,540"
+  },
+  {
+   "label": "Áo nâu (Vương Ông)",
+   "hex": "#7A544B",
+   "sample": "u_4-12.jpg@600,870"
+  },
+  {
+   "label": "Áo tím than (Vương bà)",
+   "hex": "#525777",
+   "sample": "u_4-12.jpg@840,870"
+  },
+  {
+   "label": "Áo lục quan (Hồ Tôn Hiến)",
+   "hex": "#3B5749",
+   "sample": "t_38-16.jpg@1290,900"
+  },
+  {
+   "label": "Áo vàng nghệ (Kiều)",
+   "hex": "#AE8744",
+   "sample": "t_38-16.jpg@660,890"
+  },
+  {
+   "label": "Áo xám (Kiều)",
+   "hex": "#918682",
+   "sample": "t_29-07.jpg@700,900"
+  },
+  {
+   "label": "Áo nâu (Kiều-Hoa Nô)",
+   "hex": "#755946",
+   "sample": "t_26-43.jpg@540,860"
+  },
+  {
+   "label": "Áo lính",
+   "hex": "#3A4050",
+   "sample": "t_32-07.jpg@320,900"
+  },
+  {
+   "label": "Mũ trụ",
+   "hex": "#7C7F7E",
+   "sample": "t_32-07.jpg@320,520"
+  }
+ ],
+ "channel_rules": {
+  "priority": "ghi đè phong cách video gốc",
+  "A_view_3_4_right": {
+   "facing": "right",
+   "measured_on": [
+    "Mã Giám Sinh 14:43",
+    "Kim Trọng 53:19"
+   ],
+   "mirrored": true,
+   "from_front_edge_W": {
+    "far_eye": [
+     0.16,
+     0.21
+    ],
+    "nose": [
+     0.3,
+     0.33
+    ],
+    "mouth": 0.39,
+    "near_eye": 0.56,
+    "ear": [
+     0.86,
+     0.92
+    ]
+   },
+   "far_eye_width_of_near": 0.9,
+   "far_brow_len_of_near": 0.9,
+   "vertical_landmarks": "giữ như góc thẳng",
+   "visible_ears": 1,
+   "blush": "chỉ má gần (quy ước)",
+   "lapel": "chéo từ cổ xuống phía sau (trái)",
+   "belt": "nằm ngang",
+   "bun_shift_back_W": 0.1,
+   "eye_spacing_W": {
+    "std": 0.37,
+    "range": [
+     0.35,
+     0.4
+    ],
+    "note": "≈0.41 H; đo theo W vì mẫu đội mũ"
+   },
+   "hair_pulled_back": {
+    "hairline_peak_from_crown_H": 0.36,
+    "hairline_peak_from_front_W": 0.46,
+    "hairline_meets_front_edge_H": 0.47,
+    "temple_H": 0.5,
+    "volume_outside_skull_H": 0.02,
+    "strands": [
+     4,
+     6
+    ],
+    "strand_line_pct_H": 0.011,
+    "highlight_opacity": 0.55,
+    "ear_over_hair": true
+   }
+  },
+  "B_floating_hands": {
+   "arms": false,
+   "sleeves": false,
+   "fist_H": [
+    0.4,
+    0.35
+   ],
+   "open_hand_H": [
+    0.25,
+    0.3
+   ],
+   "gap_to_body_H": [
+    0.03,
+    0.05
+   ],
+   "center_at": "đai áo ±0.15 H (cầm đồ vật: tới ngang cằm)",
+   "default_side": "phải (phía mặt hướng)",
+   "second_hand": "trái",
+   "outline_pct_H": 0.02,
+   "knuckle_line_pct_H": 0.015,
+   "color": "màu da mặt (Kiều #E5BE9E)",
+   "visible": "chỉ khi thao tác",
+   "measured_on": "Kiều 28:37",
+   "fist_detail": "vẽ theo FIST_SIL/FIST_LINES trong tao_tam_hop.py (dựng lại từ Kiều 28:37); nét trong 1.7% H; chuyển sắc nhẹ",
+   "holding_shaft": {
+    "rotate_fist": false,
+    "shaft_angle_deg_from_horizontal": 60,
+    "shaft_exit": "vòng ngón cái – ngón trỏ (trên-phải)",
+    "butt_below_fist_H": 0.12,
+    "shaft_behind_hand": true
+   },
+   "gap_measured_min_H": 0.04
+  },
+  "C_expressions": {
+   "required": [
+    "bt",
+    "vui",
+    "buon",
+    "gian",
+    "ngac-nhien",
+    "so",
+    "khoc"
+   ],
+   "file_pattern": "<ten>_<ma>.svg/png",
+   "spec": {
+    "bt": {
+     "brow": "cung ngang 0.55 H",
+     "eye": [
+      0.08,
+      0.1
+     ],
+     "mouth_w": 0.08
+    },
+    "vui": {
+     "brow_raise": 0.01,
+     "eye": "oval hoặc ^ 0.10 H",
+     "mouth": {
+      "w": 0.13,
+      "depth": 0.03
+     }
+    },
+    "buon": {
+     "brow_inner_up_deg": [
+      15,
+      20
+     ],
+     "lid_cover": 0.3,
+     "mouth_down_w": 0.1
+    },
+    "gian": {
+     "brow_v_deg": [
+      25,
+      30
+     ],
+     "brow_thickness_x": 1.5,
+     "eye_h": 0.07,
+     "teeth_block": [
+      0.14,
+      0.05
+     ],
+     "vein": {
+      "size": 0.08,
+      "color": "#77AED4"
+     }
+    },
+    "ngac-nhien": {
+     "brow_raise": 0.04,
+     "sclera_d": 0.12,
+     "iris_d": 0.06,
+     "mouth_o_d": 0.05
+    },
+    "so": {
+     "sclera_d": 0.11,
+     "pupil_d": 0.04,
+     "mouth": [
+      0.08,
+      0.04
+     ],
+     "sweat": {
+      "size": 0.08,
+      "color": "#B8E3F1"
+     }
+    },
+    "khoc": {
+     "brow_up_deg": 20,
+     "eyes": "nhắm cong xuống",
+     "mouth": [
+      0.14,
+      0.08
+     ],
+     "tears": {
+      "width": 0.06,
+      "color": "#8FCADF"
+     }
+    }
+   },
+   "optional": [
+    "nhech-mep",
+    "lanh-nhat"
+   ]
+  }
+ }
+}

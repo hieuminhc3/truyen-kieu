@@ -1,0 +1,226 @@
+[
+ {
+  "group": "char",
+  "file": "01_thuy-kieu.png",
+  "name": "Thúy Kiều",
+  "role": "Nhân vật chính",
+  "time": "53:19"
+ },
+ {
+  "group": "char",
+  "file": "02_thuy-van.png",
+  "name": "Thúy Vân",
+  "role": "Em gái Kiều",
+  "time": "53:19"
+ },
+ {
+  "group": "char",
+  "file": "03_vuong-quan.png",
+  "name": "Vương Quan",
+  "role": "Em trai Kiều",
+  "time": "12:39"
+ },
+ {
+  "group": "char",
+  "file": "04_vuong-ong.png",
+  "name": "Vương Ông",
+  "role": "Cha Kiều",
+  "time": "4:12"
+ },
+ {
+  "group": "char",
+  "file": "05_vuong-ba.png",
+  "name": "Vương bà",
+  "role": "Mẹ Kiều",
+  "time": "4:12"
+ },
+ {
+  "group": "char",
+  "file": "06_kim-trong.png",
+  "name": "Kim Trọng",
+  "role": "Người yêu của Kiều",
+  "time": "53:19"
+ },
+ {
+  "group": "char",
+  "file": "07_dam-tien.png",
+  "name": "Đạm Tiên (hồn ma)",
+  "role": "Ca nhi bạc mệnh",
+  "time": "7:52"
+ },
+ {
+  "group": "char",
+  "file": "08_chung-cong.png",
+  "name": "Chung công",
+  "role": "Viên lại họ Chung",
+  "time": "13:18"
+ },
+ {
+  "group": "char",
+  "file": "09_linh-sai-nha.png",
+  "name": "Lính sai nha",
+  "role": "Bắt cha con Vương Ông",
+  "time": "12:46"
+ },
+ {
+  "group": "char",
+  "file": "10_mu-moi.png",
+  "name": "Mụ mối",
+  "role": "Dắt mối Mã Giám Sinh",
+  "time": "15:01"
+ },
+ {
+  "group": "char",
+  "file": "11_ma-giam-sinh.png",
+  "name": "Mã Giám Sinh",
+  "role": "Kẻ mua Kiều",
+  "time": "34:31"
+ },
+ {
+  "group": "char",
+  "file": "12_tu-ba.png",
+  "name": "Tú Bà",
+  "role": "Chủ lầu xanh",
+  "time": "34:31"
+ },
+ {
+  "group": "char",
+  "file": "13_so-khanh.png",
+  "name": "Sở Khanh",
+  "role": "Kẻ lừa Kiều trốn",
+  "time": "34:31"
+ },
+ {
+  "group": "char",
+  "file": "14_tay-sai-tu-ba.png",
+  "name": "Tay sai Tú Bà",
+  "role": "Bắt Kiều về lầu xanh",
+  "time": "22:40"
+ },
+ {
+  "group": "char",
+  "file": "15_thuc-sinh.png",
+  "name": "Thúc Sinh",
+  "role": "Chồng thứ của Kiều",
+  "time": "23:46"
+ },
+ {
+  "group": "char",
+  "file": "16_thuc-ong.png",
+  "name": "Thúc Ông",
+  "role": "Cha Thúc Sinh",
+  "time": "24:37"
+ },
+ {
+  "group": "char",
+  "file": "17_quan-phu.png",
+  "name": "Quan phủ",
+  "role": "Xử kiện Kiều",
+  "time": "24:43"
+ },
+ {
+  "group": "char",
+  "file": "18_hoan-thu.png",
+  "name": "Hoạn Thư",
+  "role": "Vợ cả Thúc Sinh",
+  "time": "25:16"
+ },
+ {
+  "group": "char",
+  "file": "19_hoan-ba.png",
+  "name": "Hoạn bà",
+  "role": "Mẹ Hoạn Thư",
+  "time": "26:12"
+ },
+ {
+  "group": "char",
+  "file": "20_giac-duyen.png",
+  "name": "Giác Duyên",
+  "role": "Sư bà cứu Kiều",
+  "time": "53:19"
+ },
+ {
+  "group": "char",
+  "file": "21_bac-ba.png",
+  "name": "Bạc Bà",
+  "role": "Mụ chủ lầu xanh thứ hai",
+  "time": "29:07"
+ },
+ {
+  "group": "char",
+  "file": "22_bac-hanh.png",
+  "name": "Bạc Hạnh",
+  "role": "Cháu Bạc Bà",
+  "time": "34:31"
+ },
+ {
+  "group": "char",
+  "file": "23_tu-hai.png",
+  "name": "Từ Hải",
+  "role": "Người anh hùng, chồng Kiều",
+  "time": "53:19"
+ },
+ {
+  "group": "char",
+  "file": "24_quan-linh-tu-hai.png",
+  "name": "Quân lính Từ Hải",
+  "role": "Binh lính trong trại",
+  "time": "32:07"
+ },
+ {
+  "group": "char",
+  "file": "25_ho-ton-hien.png",
+  "name": "Hồ Tôn Hiến",
+  "role": "Quan triều đình dụ hàng",
+  "time": "38:16"
+ },
+ {
+  "group": "char",
+  "file": "26_tho-quan.png",
+  "name": "Thổ quan",
+  "role": "Bị ép gả Kiều",
+  "time": "39:34"
+ },
+ {
+  "group": "char",
+  "file": "27_ong-lao.png",
+  "name": "Ông lão hàng xóm",
+  "role": "Kể chuyện cho Kim Trọng",
+  "time": "42:46"
+ },
+ {
+  "group": "char",
+  "file": "28_nguyen-du.png",
+  "name": "Nguyễn Du (bóng)",
+  "role": "Tác giả / người dẫn chuyện",
+  "time": "1:55"
+ },
+ {
+  "group": "var",
+  "file": "bien-the-kieu/01_kieu-xanh.png",
+  "name": "Áo xanh",
+  "role": "Khuê nữ (phần lớn video)",
+  "time": "4:37"
+ },
+ {
+  "group": "var",
+  "file": "bien-the-kieu/02_kieu-nau.png",
+  "name": "Áo nâu",
+  "role": "Hoa Nô ở nhà Hoạn Thư",
+  "time": "26:43"
+ },
+ {
+  "group": "var",
+  "file": "bien-the-kieu/03_kieu-xam.png",
+  "name": "Áo xám",
+  "role": "Nương nhờ cửa Phật",
+  "time": "29:07"
+ },
+ {
+  "group": "var",
+  "file": "bien-the-kieu/04_kieu-vang.png",
+  "name": "Áo vàng",
+  "role": "Phu nhân Từ Hải",
+  "time": "38:16"
+ }
+]
